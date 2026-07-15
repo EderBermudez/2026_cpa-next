@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* ==========================================================================
+   1. EL ADN GLOBAL (El único lugar donde defines valores crudos: HEX y REM)
+   ========================================================================== */
+@theme {
+  /* --- TIPOGRAFÍAS --- */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), sans-serif;
+
+  /* --- PALETA SHARK RAW --- */
+  --color-shark-50: #fafafa;
+  --color-shark-100: #f5f5f5;
+  --color-shark-200: #e6e6e6;
+  --color-shark-300: #d3d3d3;
+  --color-shark-400: #a3a3a3;
+  --color-shark-500: #727272;
+  --color-shark-600: #535353;
+  --color-shark-700: #404040;
+  --color-shark-800: #272727;
+  --color-shark-900: #1e1e1e;
+  --color-shark-950: #0b0b0b;
+
+  /* --- GEOMETRÍA RAW (Tokens de Bordes) --- */
+  --radius-app-selector: 0.5rem;  /* Para botones, inputs, pestañas */
+  --radius-app-box: 0.75rem;     /* Para tarjetas, modales, contenedores */
+}
+
+/* ==========================================================================
+   2. ASIGNAMOS TOKENS SEMÁNTICOS A LOS TEMAS DE DAISYUI
+   ========================================================================== */
+
+/* --- TEMA CLARO OPERATIVO (Executive Light) --- */
+@plugin "daisyui/theme" {
+  name: "cpa-light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  
+  /* Mapeo dinámico de color */
+  --color-base-100: var(--color-shark-50); 
+  --color-base-200: #ffffff; 
+  --color-base-300: var(--color-shark-200);
+  --color-base-content: var(--color-shark-900);
+
+  --color-primary: var(--color-indigo-600);    
+  --color-primary-content: #ffffff;
+  --color-secondary: var(--color-cyan-500);   
+  --color-secondary-content: #ffffff;
+
+  --color-info: var(--color-sky-100);
+  --color-info-content: var(--color-sky-800);
+  --color-success: var(--color-emerald-100);
+  --color-success-content: var(--color-emerald-800);
+  --color-warning: var(--color-amber-100);
+  --color-warning-content: var(--color-amber-800);
+  --color-error: var(--color-rose-100);
+  --color-error-content: var(--color-rose-800);
+  
+  /* ¡Mapeo dinámico de geometría usando var()! */
+  --radius-selector: var(--radius-app-selector);
+  --radius-field: var(--radius-app-selector);
+  --radius-box: var(--radius-app-box);
+  --size-selector: 1px;
+  --size-field: 1px;
+  --border: 1px;
+}
+
+/* --- TEMA OSCURO EJECUTIVO (Executive Dark) --- */
+@plugin "daisyui/theme" {
+  name: "cpa-dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+
+  /* Mapeo dinámico de color nocturno */
+  --color-base-100: var(--color-shark-950); 
+  --color-base-200: var(--color-shark-900);
+  --color-base-300: var(--color-shark-800);
+  --color-base-content: var(--color-shark-50);
+
+  --color-primary: var(--color-indigo-500);    
+  --color-primary-content: #ffffff;
+  --color-secondary: var(--color-cyan-400);    
+  --color-secondary-content: var(--color-shark-950);
+  
+  --color-info: var(--color-sky-950);
+  --color-info-content: var(--color-sky-300);
+  --color-success: var(--color-emerald-950);
+  --color-success-content: var(--color-emerald-300);
+  --color-warning: var(--color-amber-950);
+  --color-warning-content: var(--color-amber-300);
+  --color-error: var(--color-rose-950);
+  --color-error-content: var(--color-rose-300);
+
+  /* ¡Espejo dinámico de geometría! */
+  --radius-selector: var(--radius-app-selector);
+  --radius-field: var(--radius-app-selector);
+  --radius-box: var(--radius-app-box);
+  --size-selector: 1px;
+  --size-field: 1px;
+  --border: 1px;
+}
+
+/* ==========================================================================
+   3. CONFIGURACIONES NATIVAS DE MOTOR
+   ========================================================================== */
+:root {
+  /* Conectamos las variables nativas de daisyUI a tus tokens globales */
+  --rounded-btn: var(--radius-app-selector);
+  --rounded-box: var(--radius-app-box);
+  --btn-focus-scale: 0.95;
+}
+
+@layer base {
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    transition: font-variation-settings 0.2s ease;
+  }
+
+  .dark .material-symbols-rounded {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' -25, 'opsz' 24;
+  }
+  
+  body {
+    @apply font-sans antialiased bg-base-100 text-base-content transition-colors duration-200;
+  }
+}
